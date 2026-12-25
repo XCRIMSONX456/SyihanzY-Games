@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>SyihanzY Games</title>
+   <style>
+
+    button {width: 200px;
+
+    }
+        body {
+             min-height: 100vh;
+    margin: 0;
+    color: cyan;
+    background: transparent;
+        }
+        html {
+            min-height: 100%;
+    animation: backgroundGerak 5s infinite;
+        }
+        h1 {font-size: 40px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 3px white,
+                        0 0 7px cyan,
+                        0 0 12px blue;
+
+            letter-spacing: 10px;
+            font-weight: bold;
+            transition: 0.5s;
+        }
+        h2 {font-size: 30px;
+             margin-top: 0px;
+        }
+        h2 {
+    text-shadow: 0 0 10px cyan;}
+        p {font-size: 18px;
+        }
+        h2 {animation: neon 2s infinite alternate;}
+
+        @keyframes neon {
+            from {text-shadow: 0 0 5px cyan;}
+            to {text-shadow: 0 0 30px cyan,
+                            0 0 50px blue;
+            }
+        }
+
+        button:hover{background-color: blue;
+            color: yellow;
+            transform: scale(1.1) translateY(-5px) rotate(3deg);
+            box-shadow: 0 0 20px cyan,
+                        0 0 40px cyan,
+                        0 0 60px blue,
+                        0 0 80px purple;
+
+        }
+        button {background-color: purple;
+            color: white;
+            font-size: 18px;
+            border-radius: 20px;
+            padding: 10px;
+            border: none;
+            transition: 0.5s ease-out;
+        }
+        button {animation: denyut 1s infinite alternate;}
+
+        h1 {margin-bottom: 30px;}
+            button {margin: 10px;
+                
+
+               
+            }
+            .kartu {
+    display: inline-block;           
+    width: 150px;
+    padding: 20px;
+    margin: 10px;
+    background-color: purple;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 10px cyan;
+}
+
+         ;
+
+.kartu:hover {
+    background-color: blue;
+    color: yellow;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+
+
+#ringkasan {
+    background-color: purple;
+    color: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px cyan;
+    margin-top: 20px;
+}
+
+.wadah-pesanan    {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    #ringkasan {
+    width: 300px;
+    flex-shrink: 0;
+    margin: 0;
+}
+    #ringkasan {
+        background-color: #222;
+        border: 2px solid cyan;
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 0 20px cyan;
+        transition: 0.3s;
+    }
+
+    #ringkasan:hover
+    {
+        box-shadow: 0 0 40px red;
+    }
+    
+    @keyframes neon {
+        0%{
+            box-shadow: 0 0 5px cyan;
+        }
+
+        50%{
+            box-shadow: 0 0 20px cyan,
+                        0 0 30px blue;
+
+        }
+        
+        100%{
+            box-shadow: 0 0 5px cyan;
+        }
+
+
+    }
+    
+    @keyframes backgroundGerak{
+
+        0%{
+            background: black;
+        }
+
+        50%{
+            background: #160044;
+        }
+
+        100%{
+            background: black;
+        }
+        
+    }
+        
+    @keyframes denyut {
+        from{
+            box-shadow: 0 0 5px cyan;
+        }
+        to{
+            box-shadow: 0 0 20px cyan,
+                        0 0 40px blue;
+        }
+    }
+
+        h1, h2 {
+            text-align: center;
+        }
+        h1:hover {
+            transform: scale(1.05) ;
+            
+        }
+
+
+    </style>
+</head>
+
+<body>
+    
+    <h1>Selamat Datang!</h1>
+    <h2>SyihanzY Games</h2>
+    <h2>Top Up Game Termurah</h2> 
+    <img src="ml.jpg" width="250">
+    <p><button>Mulai Top Up</button></p>
+
+<button onclick="alert ('Selamat Datang!')">
+    Klik Saya
+</button>
+
+<a href="https://www.google.com" target="_blank">Kunjungi Google</a>
+<p>Pilih Game</p>
+<div class="kartu">
+        Mobile Legend
+    </div>
+<div class="kartu">
+    Free Fire
+</div>
+
+<div class="kartu">
+    PUBG Mobile
+
+</div>
+<div class="kartu">
+    Roblox
+</div>
+
+<p>
+<select id="game" onchange="pilihGame(); hitungHarga();">
+    <option value="">-- Pilih Game --</option>
+    <option value="ml">Mobile Legends</option>
+    <option value="ff">Free Fire</option>
+    <option value="pubg">PUBG Mobile</option>
+    <option value="roblox">Roblox</option>
+
+</select>
+
+
+
+<select id="pilihDiamond" onchange="hitungHarga()">
+    <option value="">--Pilih Jumlah Diamond--</option>
+    <option value="5">5 diamond</option>
+    <option value="10">10 diamond</option>
+    <option value="50">50 diamond</option>
+</select>
+</p>
+
+<p id="harga">Harga: Rp0</p>
+
+
+
+<p>ID Player</p>
+<input type="text" id="idPlayer" placeholder="Masukan ID Player">
+<p id="totalHarga">Total Harga: Rp0</p>
+
+<div class="wadah-pesanan">
+
+<button onclick="konfirmasi()"> Konfirmasi Top Up </button>
+
+<p id="ringkasan"></p>
+
+</div>
+
+<script>
+
+
+
+            function konfirmasi() {
+    let Id = document.getElementById("idPlayer").value;
+    let jumlah = document.getElementById("pilihDiamond").value;
+    let game = document.getElementById("game").value;
+    
+    if (Id == "") {
+        alert("Silahkan Masukkan ID Player!");
+    }
+    else if (jumlah == "") {
+        alert("Jumlah Diamond Masih Kosong!");
+    }
+    else if (game == "") {
+        alert("Silahkan Pilih Game!");
+    }
+    else {
+        let harga;
+
+        if (game == "ff") {
+            harga = 1500;
+        }
+        else if (game == "ml") {
+            harga = 2000;
+        }
+        else if (game == "pubg") {
+            harga = 2500;
+        }
+        else if (game == "roblox") {
+            harga = 3000;
+        }
+        
+
+        let total = jumlah * harga;
+             document.getElementById("ringkasan").innerHTML =
+        "ID Player: " + Id +
+        "<br>Jumlah Diamond: " + jumlah +
+        "<br>Total Harga: Rp" + total;
+
+    }
+}
+        
+    function pilihGame() {
+
+alert("Game Berhasil Dipilih!");
+
+    }
+
+    function hitungHarga() {
+    let jumlahDiamond = document.getElementById("pilihDiamond").value;
+    let game = document.getElementById("game").value;
+    let harga;
+
+if (game == "") {
+    document.getElementById("harga").innerHTML = "Harga: Rp0";
+    document.getElementById("totalHarga").innerHTML = "Total Harga: Rp0";
+    return;
+}
+
+if (jumlahDiamond == "") {
+            document.getElementById("totalHarga").innerHTML = "Total Harga: Rp0";
+            return;}
+
+
+        else if (game == "ff") {
+            harga = 1500;
+        }
+        
+   
+
+        
+        else if (game == "ml") {
+            harga = 2000;
+        }
+        else if (game == "pubg") {
+            harga = 2500;
+        }
+        else if (game == "roblox") {
+            harga = 3000;
+        }
+         
+
+    document.getElementById("harga").innerHTML = "Harga: Rp" + harga;
+
+    let total = jumlahDiamond * harga;
+
+    document.getElementById("totalHarga").innerHTML = "Total Harga: Rp" + total;
+    }
+
+
+
+
+</script>
+
+</body>
+</html>
